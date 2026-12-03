@@ -1,13 +1,14 @@
+import Deletion from "@admin/Deletion";
+import CreationMod from "@admin/CreationMod";
 
-function FormModal({content, eliminar}) {
-return (
-    <>
-        <div className="caja">
-            {eliminar ? <span>OLA KE ASE</span> : <span>Mi amor entero es pa mi novia Popotitos</span>}
-
-        </div>
-    </>
-)
+function FormModal({content, eliminar, modifiable, deletable, location, titre}) {
+    return (
+        <>
+            <div className="caja">
+                {eliminar ? <Deletion eliminar={eliminar} deletable={deletable} location={location} /> : <CreationMod content={content} modifiable={modifiable} location={location} titre={titre}/>}
+            </div>
+        </>
+    )
 }
 
 export default FormModal

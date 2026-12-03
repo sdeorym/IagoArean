@@ -49,14 +49,14 @@ function Endpoint() {
                 <Modal 
                     opened={(isSelected !== null)} 
                     onClose={() => setIsSelected(null)}
-                    content={isSelected && <FormModal content={isSelected} />}>
+                    content={isSelected && <FormModal content={isSelected} modifiable={setIsSelected} location={endpoint} titre={titre} />}>
                 </Modal>
             )}
             {aEliminar && (
                 <Modal 
                     opened={(aEliminar !== null)} 
                     onClose={() => setAEliminar(null)}
-                    content={aEliminar && <FormModal content={aEliminar} eliminar />}>
+                    content={aEliminar && <FormModal eliminar={aEliminar} deletable={setAEliminar} location={endpoint} titre={titre} />}>
                 </Modal>
             )}
         </section>

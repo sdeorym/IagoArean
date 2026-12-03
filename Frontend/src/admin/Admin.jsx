@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import '@styles/Admin.css';
+import '@styles/Portfolio.css';
 
 function Admin() {
 

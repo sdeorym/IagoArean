@@ -2,7 +2,7 @@ import updatey from "@assets/update.png";
 import erasure from "@assets/delete.png";
 import Button from "@components/Button";
 
-function Muestra({classname, content, name, position, onUpdate, onDelete}) {
+function Muestra({classname, content, position, onUpdate, onDelete}) {
 
     return (
         <div className={classname}>

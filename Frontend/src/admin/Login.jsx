@@ -7,8 +7,8 @@ function Login() {
             <form className="userForm">
                 <h2>LOG IN</h2>
                 <div className="textbox">
-                <label htmlFor="username">Usuario</label>
-                <input type="text" id="username" name="username" autoComplete="name" required />
+                    <label htmlFor="username">Usuario</label>
+                    <input type="text" id="username" name="username" autoComplete="name" required />
                 </div>
                 <div className="textbox">
                     <label htmlFor="password">Password</label>
