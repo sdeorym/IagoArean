@@ -28,9 +28,9 @@ function Endpoint() {
         imagenes: (data ?? []).flatMap((cat) => (cat.projects ?? []).flatMap((pry) => (pry.contents ?? []).map((imgn) => ({ id: imgn.id, image: imgn.src, alt: imgn.alt, video: imgn.video })))),
     };
 
+    console.log({campos});
     return (
         <section>
-
             <span className="adminTitle">
                 <Link to="/"><img src={arrow} alt="Volver a admin"></img></Link>
                 <h2>{titre}</h2>
