@@ -9,7 +9,6 @@ function Contact() {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value});
-    console.log(formData);
   };
 
   const handleSubmit = async (e) => {
@@ -17,7 +16,6 @@ function Contact() {
       const dataToSend = {username: formData.username, email: formData.email, message: formData.message};
       const stringifiedJsonData = JSON.stringify(dataToSend);
       try {
-          console.log("From: ", username, " Email: ", email, " Message: ", message);
           const response = await fetch("/sendmail", {              
               method: 'POST',
               headers: {
@@ -25,11 +23,9 @@ function Contact() {
               },
               body: stringifiedJsonData
           });
-          console.log("From: ", username, " Email: ", email, " Message: ", message);
           
           if (!response.ok) {
               const text = await response.text();
-              console.log("ERROR: ", response.status);
               throw new Error("ERROR. Please, try later.");
           }
           const result = await response.json();

@@ -14,16 +14,19 @@ registerPlugin(
   FilePondPluginFileValidateType
 );
 
-function ImageUploader() {
+function ImageUploader({images, setImages}) {
+
   return (
     <FilePond
+      files={images}
+      onupdatefiles={setImages}
       allowMultiple={true}
-      acceptedFileTypes={['image/png', 'image/jpeg']}
+      acceptedFileTypes={['image/avif', 'image/webp']}
       maxFiles={5}
-      server="/api/upload"
       labelIdle="Arrastra imagen o <span class='filepond--label-action'>busca el archivo</span>"
+      name="images"
     />
   );
 }
 
-export default ImageUploader
+export default ImageUploader      

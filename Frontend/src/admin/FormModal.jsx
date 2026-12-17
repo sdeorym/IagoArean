@@ -2,6 +2,7 @@ import Deletion from "@admin/Deletion";
 import CreationMod from "@admin/CreationMod";
 
 function FormModal({content, eliminar, modifiable, deletable, location, titre}) {
+    console.log("Estás en FormModal, aquí es donde ocurre la magia de CRUD ", content);
     return (
         <>
             <div className="caja">

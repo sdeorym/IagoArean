@@ -5,11 +5,84 @@ export default async function retrieveCat(req, res) {
     try 
         {
             categories = await db.query(
-                'SELECT * FROM categories');
+                `SELECT id, title, image, alt, slug FROM categories`);
+                console.log("Ola ke ase, está en retrieveCat o ke ase");
             res.json(categories);
+            
         }
     catch (error)
         {
             res.status(500).json({ 'error': error.message });
         }
-}
+};
+
+export async function postCat(req, res) {
+    try
+        {   
+            const {title, alt, slug} = req.body;
+            
+            if (!req.file) {
+                return res.status(400).json({ success: false, message: 'Falta la imagen' });
+            }
+
+            const imagePath = `/images/Poster/${req.file.filename}`;
+
+            const [result] = await db.query(
+                "INSERT INTO categories (title, image, alt, slug) VALUES (?, ?, ?, ?)",
+                [title, imagePath, alt, slug]
+            );
+
+            console.log("Estoy en la función postCat");
+
+            return res.status(201).json({
+                success: true,
+                message: 'Categoría creada con éxito',
+                data: { id: result.insertId, title }
+            });            
+        }
+    catch (error) 
+        {
+            return res.status(500).json({
+                success: false,
+                message: 'Error interno del servidor'});
+        }
+};
+
+export async function putCat(req, res) {
+    try
+        {
+            const { id } = req.params;
+            const {title, alt, slug} = req.body;
+
+            const imagePath = req.file ? `/images/Poster/${req.file.filename}` : null;
+
+            let result;
+            if (imagePath) {
+                [result] = await db.query(
+                    "UPDATE categories SET title=?, slug=?, image=?, alt=? WHERE id=?",
+                    [title, slug, imagePath, alt, id]
+                );
+            } else {
+                [result] = await db.query(
+                    "UPDATE categories SET title=?, slug=?, alt=? WHERE id=?",
+                    [title, slug, alt, id]
+                );
+            }
+
+
+            console.log("Estoy en la función putCat");
+
+            return res.status(200).json({
+                success: true,
+                message: 'Categoría actualizada con éxito',
+                data: { id, title }
+            });
+        }
+    catch (error) 
+        {
+            console.error(error);
+            return res.status(500).json({
+                success: false,
+                message: 'Error interno del servidor'});
+        }
+};

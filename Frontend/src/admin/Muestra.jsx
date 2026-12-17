@@ -3,7 +3,6 @@ import erasure from "@assets/delete.png";
 import Button from "@components/Button";
 
 function Muestra({classname, content, position, onUpdate, onDelete}) {
-
     return (
         <div className={classname}>
             {content.map((i) => 

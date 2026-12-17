@@ -12,6 +12,7 @@ import FormModal from "@admin/FormModal";
 
 function Endpoint() {
     const [isSelected, setIsSelected] = useState(null);
+    const [isPut, setIsPut] = useState(null);
     const [aEliminar, setAEliminar] = useState(null);
     const { endpoint } = useParams();
     const { data } = useData();
@@ -27,8 +28,8 @@ function Endpoint() {
         proyectos: (data ?? []).flatMap((cat) => (cat.projects ?? []).map((pry) => ({ id: pry.id, title: pry.name, situation: pry.situation }))),
         imagenes: (data ?? []).flatMap((cat) => (cat.projects ?? []).flatMap((pry) => (pry.contents ?? []).map((imgn) => ({ id: imgn.id, image: imgn.src, alt: imgn.alt, video: imgn.video })))),
     };
-
-    console.log({campos});
+    console.log("Estamos en Endpoint", data);
+    const cerrar = () => { setIsSelected(false); setIsPut(null); };
     return (
         <section>
             <span className="adminTitle">
@@ -42,15 +43,14 @@ function Endpoint() {
                 content = {campos[endpoint]}
                 name={titre}
                 position = {(titre == "Proyectos") ? "beside" : "below"}
-                onUpdate={setIsSelected}
+                onUpdate={setIsPut}
                 onDelete={setAEliminar}
             />
-            {isSelected && (
+            {(isSelected || isPut != null) && (
                 <Modal 
-                    opened={(isSelected !== null)} 
-                    onClose={() => setIsSelected(null)}
-                    content={isSelected && <FormModal content={isSelected} modifiable={setIsSelected} location={endpoint} titre={titre} />}>
-                </Modal>
+                    opened={(isSelected || isPut != null)} 
+                    onClose={cerrar}
+                    content={<FormModal content={isPut} modifiable={cerrar} location={endpoint} titre={titre} />} />
             )}
             {aEliminar && (
                 <Modal 

@@ -4,7 +4,7 @@ import ImageUploader from "@admin/ImageUploader";
 import Select from "@components/Select";
 import { useData } from "../context/DataContext";
 
-function ImageForm({content, location, setFormData}) {
+function ImageForm({content, location, setFormData, images, setImages}) {
     const [video, setVideo] = useState(false);
     const { data } = useData();
     
@@ -21,14 +21,14 @@ function ImageForm({content, location, setFormData}) {
                 <>
                     <div className="textbox">
                         <label htmlFor="category">Categoría</label>
-                        <input type="text" id="category" name="category" placeholder={content.title} onBlur={e => handleChange(e.target.name, e.target.value)} required />
+                        <input type="text" id="category" name="category" placeholder={content?.title} onBlur={e => handleChange(e.target.name, e.target.value)} required />
                     </div>
                     <div className="textbox">
-                        <ImageUploader />
+                        <ImageUploader images={images} setImages={setImages} />
                     </div> 
                     <div className="textbox">
                         <label htmlFor="altext">Texto alternativo de la imagen</label>
-                        <input type="text" id="altext" name="altext" placeholder={content.alt} onBlur={e => handleChange(e.target.name, e.target.value)} required />
+                        <input type="text" id="altext" name="altext" placeholder={content?.alt} onBlur={e => handleChange(e.target.name, e.target.value)} required />
                     </div>
                 </>
                  : 
@@ -51,7 +51,7 @@ function ImageForm({content, location, setFormData}) {
                             </div> 
                             <div className="textbox">
                                 <label htmlFor="altext">Texto alternativo de la imagen</label>
-                                <input type="text" id="altext" name="altext" placeholder={content.alt} onBlur={e => handleChange(e.target.name, e.target.value)} required />
+                                <input type="text" id="altext" name="altext" placeholder={content?.alt} onBlur={e => handleChange(e.target.name, e.target.value)} required />
                             </div>
                         </>
                     )}

@@ -32,6 +32,7 @@ export const DataProvider = ({ children }) => {
       value={{
         data,
         error,
+        refresh: getData,
       }}
     >
       {children}
