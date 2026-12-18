@@ -7,7 +7,7 @@ import { fileURLToPath } from "url";
 import express from "express";
 import multer from "multer";
 import retrievePf from './routeFiles/portfolio.js';
-import retrieveCat, {postCat, putCat} from './routeFiles/categories.js';
+import retrieveCat, {postCat, putCat, delCat} from './routeFiles/categories.js';
 //import adminRoutes from "./routes/admin.routes.js";
 dotenv.config();
 
@@ -55,6 +55,7 @@ app.get('/data/', retrievePf);
 app.get('/category', retrieveCat);
 app.post("/admin/category", upload.single("image"), postCat);
 app.put("/admin/category/:id", upload.single("image"), putCat);
+app.delete("/admin/category/:id", delCat);
 
 app.get("/admin/{*splat}", async (req, res) => {
   res.sendFile(path.join(__dirname, './dist', '/admin.html'));

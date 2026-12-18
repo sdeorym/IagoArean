@@ -69,7 +69,6 @@ export async function putCat(req, res) {
                 );
             }
 
-
             console.log("Estoy en la función putCat");
 
             return res.status(200).json({
@@ -86,3 +85,25 @@ export async function putCat(req, res) {
                 message: 'Error interno del servidor'});
         }
 };
+
+export async function delCat(req, res) {
+    try
+        {
+            const {id} = req.params;
+            const [result] = await db.query(
+                "DELETE FROM categories WHERE id=?", [id]
+            );
+            return res.status(200).json({
+                success: true,
+                message: 'Categoría eliminada con éxito',
+                data: { id }
+            });
+        }
+    catch(error) 
+        {
+            console.error(error);
+            return res.status(500).json({
+            success: false,
+            message: 'Error interno del servidor'});
+        }
+}
