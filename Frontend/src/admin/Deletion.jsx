@@ -6,14 +6,11 @@ function Deletion({eliminar, deletable, location}) {
     const handleDelete = async () => {
         let whereTo ="";
         if (location === "proyectos") {
-            console.log("Todavía no puedes borrar", location);
-            return;
+            whereTo = `/admin/project/${eliminar.id}`;
         } else if (location === "categorias") {
-            console.log("Vamos a borrar", location, eliminar.id);
             whereTo = `/admin/category/${eliminar.id}`;
         } else {
-            console.log("Todavía no puedes borrar", location);
-            return;
+            whereTo = `/admin/content/${eliminar.id}`;
         }
         try {
             const response = await fetch(whereTo, {method: 'DELETE'});

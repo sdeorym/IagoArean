@@ -25,8 +25,8 @@ function Endpoint() {
     const titre = field[endpoint]?.title;
     const campos = {
         categorias: (data ?? []).map((cat) => ({ id: cat.id, title: cat.title, image: cat.image, alt: cat.alt })),
-        proyectos: (data ?? []).flatMap((cat) => (cat.projects ?? []).map((pry) => ({ id: pry.id, title: pry.name, situation: pry.situation }))),
-        imagenes: (data ?? []).flatMap((cat) => (cat.projects ?? []).flatMap((pry) => (pry.contents ?? []).map((imgn) => ({ id: imgn.id, image: imgn.src, alt: imgn.alt, video: imgn.video })))),
+        proyectos: (data ?? []).flatMap((cat) => (cat.projects ?? []).map((pry) => ({ id: pry.id, title: pry.name, situation: pry.situation, categoria: cat.id }))),
+        imagenes: (data ?? []).flatMap((cat) => (cat.projects ?? []).flatMap((pry) => (pry.contents ?? []).map((imgn) => ({ id: imgn.id, image: imgn.src, alt: imgn.alt, video: imgn.video, proyecto: pry.id })))),
     };
     console.log("Estamos en Endpoint", data);
     const cerrar = () => { setIsSelected(false); setIsPut(null); };

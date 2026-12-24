@@ -10,5 +10,4 @@ const db = mysql.createPool({
     connectionLimit: 10
 });
 
-console.log(process.env.DB_HOST);
 export default db.promise();

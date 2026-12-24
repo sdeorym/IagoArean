@@ -47,7 +47,7 @@ function ImageForm({content, location, setFormData, images, setImages}) {
                     (   
                         <>
                             <div className="textbox">
-                                <ImageUploader />
+                                <ImageUploader images={images} setImages={setImages} />
                             </div> 
                             <div className="textbox">
                                 <label htmlFor="altext">Texto alternativo de la imagen</label>

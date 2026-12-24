@@ -16,36 +16,60 @@ function CreationMod({content, modifiable, location, titre}) {
         e.preventDefault();
         const dataToSend = new FormData();
         if (location === "proyectos") {
-            dataToSend.append(formData.categoria);
-            dataToSend.append(formData.project);
-            dataToSend.append(formData.situation);
+            const categoria = formData.categoria ?? content?.categoria;
+            if (!categoria) {
+                alert("Elige una categoría");
+                return;
+            }
+            const name = formData.project ?? content?.title;
+            const situation = formData.situation ?? content?.situation;
+            dataToSend.append("categoria", categoria);
+            dataToSend.append("name", name);
+            dataToSend.append("situation", situation);
             whereTo = "/project"
+            whereTo = edition ? `/admin/project/${content.id}` : "/admin/project";
 
         } else if (location === "categorias") {
             const title = formData.category ?? content?.title;
             const alt   = formData.altext   ?? content?.alt;
             const slug  = title.toLowerCase().replace(/\s+/g, "");
-            console.log(slug);
 
-            dataToSend.append("title", formData.category);
+            dataToSend.append("title", title);
             dataToSend.append("slug", slug);
-            dataToSend.append("alt", formData.altext);
+            dataToSend.append("alt", alt);
 
             // For a file array:
             images.forEach((image) => {
                 dataToSend.append('image', image.file);
             });   
             whereTo = edition ? `/admin/category/${content.id}` : "/admin/category";
-            console.log("Hola, estoy en CreationMod y estos son tus datos", dataToSend);
         } else {
-            const imago = images.map(item => item);
-            setFormData(prev => ({...prev, imago}));
-            const dataToSend = {proyecto: formData.proyecto, image: formData.imago, alt: formData.altext, video: formData.video, videourl: formData.videoUrl};
-            whereTo = "/content"
+            const proyecto = formData.proyecto ?? content?.proyecto;
+            if (!proyecto) {
+                alert("Elige un proyecto");
+                return;
+            }
+            dataToSend.append("proyecto", proyecto);
+            const video = formData.video ?? Boolean(content?.video);
+            dataToSend.append("video", video);
+            if (video) {
+                const src = formData.videoUrl ?? content?.src;
+                dataToSend.append("src", src);
+            } else {
+                if (content?.video && images.length === 0) {
+                    alert("Sube una imagen");
+                    return;
+                }
+                images.forEach((image) => {
+                    dataToSend.append('image', image.file);
+                });
+                const alt = formData.altext ?? content?.altext;
+                dataToSend.append("alt", alt);
+            }
+            whereTo = edition ? `/admin/content/${content.id}` : "/admin/content";
         }
         
         try {
-            console.log("INICIO FETCH");
             const response = await fetch(whereTo, {
               
                 method: edition? 'PUT' : 'POST',

@@ -12,6 +12,7 @@ function Select({stacks, onChange, htmlfor, campo}) {
         <div className="selector">
             <label htmlFor={htmlfor}>En qué {campo} se incluye</label>
             <select id={htmlfor} name={htmlfor} value={stacked} onChange={e => changeValue(e.target.value)}>
+                <option value="" disabled>Elige una opción</option>
                 {stacks.map((s) =>
                     <option key={s.id} value={s.id}>{s.title}</option>)}
             </select>

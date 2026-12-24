@@ -8,6 +8,9 @@ import express from "express";
 import multer from "multer";
 import retrievePf from './routeFiles/portfolio.js';
 import retrieveCat, {postCat, putCat, delCat} from './routeFiles/categories.js';
+import retrievePrj, {postPrj, putPrj, delPrj} from './routeFiles/projects.js';
+import retrieveCnt, {postCnt, putCnt, delCnt} from './routeFiles/contents.js';
+
 //import adminRoutes from "./routes/admin.routes.js";
 dotenv.config();
 
@@ -37,7 +40,6 @@ app.use(express.urlencoded({ extended: true }))
 var access = fs.createWriteStream('./node.admin.log', { flags: 'a' });
 //var error = fs.createWriteStream('./node.error.log', { flags: 'a' });
 process.stdout.write = process.stderr.write = access.write.bind(access);
-console.log("Vamos a escribir en admin a ver si lo apunta");
 app.get('/admin', async (req, res) => {
   res.sendFile(path.join(__dirname, './dist', '/admin.html'));
 });
@@ -56,6 +58,14 @@ app.get('/category', retrieveCat);
 app.post("/admin/category", upload.single("image"), postCat);
 app.put("/admin/category/:id", upload.single("image"), putCat);
 app.delete("/admin/category/:id", delCat);
+app.get('/project', retrievePrj);
+app.post("/admin/project", upload.none(), postPrj);
+app.put("/admin/project/:id", upload.none(), putPrj);
+app.delete("/admin/project/:id", delPrj);
+app.get('/content', retrieveCnt);
+app.post("/admin/content", upload.single("image"), postCnt);
+app.put("/admin/content/:id", upload.single("image"), putCnt);
+app.delete("/admin/content/:id", delCnt);
 
 app.get("/admin/{*splat}", async (req, res) => {
   res.sendFile(path.join(__dirname, './dist', '/admin.html'));

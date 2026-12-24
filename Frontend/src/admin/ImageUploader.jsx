@@ -22,7 +22,7 @@ function ImageUploader({images, setImages}) {
       onupdatefiles={setImages}
       allowMultiple={true}
       acceptedFileTypes={['image/avif', 'image/webp']}
-      maxFiles={5}
+      maxFiles={1}
       labelIdle="Arrastra imagen o <span class='filepond--label-action'>busca el archivo</span>"
       name="images"
     />

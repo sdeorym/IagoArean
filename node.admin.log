@@ -56,3 +56,12 @@ Vamos a escribir en admin a ver si lo apunta
 Vamos a escribir en admin a ver si lo apunta
 Vamos a escribir en admin a ver si lo apunta
 Vamos a escribir en admin a ver si lo apunta
+ReferenceError: result is not defined
+    at putPrj [90m(file:///C:/Users/sdeor/Projects/IagoArean/[39mbackend/routeFiles/projects.js:52:14[90m)[39m
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)[39m
+ReferenceError: result is not defined
+    at putPrj [90m(file:///C:/Users/sdeor/Projects/IagoArean/[39mbackend/routeFiles/projects.js:52:14[90m)[39m
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)[39m
+ReferenceError: result is not defined
+    at putPrj [90m(file:///C:/Users/sdeor/Projects/IagoArean/[39mbackend/routeFiles/projects.js:52:14[90m)[39m
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)[39m
