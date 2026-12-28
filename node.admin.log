@@ -65,3 +65,20 @@ ReferenceError: result is not defined
 ReferenceError: result is not defined
     at putPrj [90m(file:///C:/Users/sdeor/Projects/IagoArean/[39mbackend/routeFiles/projects.js:52:14[90m)[39m
 [90m    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)[39m
+Error: Cannot delete or update a parent row: a foreign key constraint fails (`iagoareanworks`.`categories_projects`, CONSTRAINT `categories_projects_ibfk_1` FOREIGN KEY (`categories_id`) REFERENCES `categories` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE)
+    at delCat [90m(file:///C:/Users/sdeor/Projects/IagoArean/[39mbackend/routeFiles/categories.js:95:39[90m)[39m
+    at Layer.handleRequest [90m(C:\Users\sdeor\Projects\IagoArean\[39mbackend\node_modules\[4mrouter[24m\lib\layer.js:152:17[90m)[39m
+    at next [90m(C:\Users\sdeor\Projects\IagoArean\[39mbackend\node_modules\[4mrouter[24m\lib\route.js:157:13[90m)[39m
+    at Route.dispatch [90m(C:\Users\sdeor\Projects\IagoArean\[39mbackend\node_modules\[4mrouter[24m\lib\route.js:117:3[90m)[39m
+    at handle [90m(C:\Users\sdeor\Projects\IagoArean\[39mbackend\node_modules\[4mrouter[24m\index.js:435:11[90m)[39m
+    at Layer.handleRequest [90m(C:\Users\sdeor\Projects\IagoArean\[39mbackend\node_modules\[4mrouter[24m\lib\layer.js:152:17[90m)[39m
+    at [90mC:\Users\sdeor\Projects\IagoArean\[39mbackend\node_modules\[4mrouter[24m\index.js:295:15
+    at param [90m(C:\Users\sdeor\Projects\IagoArean\[39mbackend\node_modules\[4mrouter[24m\index.js:600:14[90m)[39m
+    at param [90m(C:\Users\sdeor\Projects\IagoArean\[39mbackend\node_modules\[4mrouter[24m\index.js:610:14[90m)[39m
+    at processParams [90m(C:\Users\sdeor\Projects\IagoArean\[39mbackend\node_modules\[4mrouter[24m\index.js:664:3[90m)[39m {
+  code: [32m'ER_ROW_IS_REFERENCED_2'[39m,
+  errno: [33m1451[39m,
+  sqlState: [32m'23000'[39m,
+  sqlMessage: [32m'Cannot delete or update a parent row: a foreign key constraint fails (`iagoareanworks`.`categories_projects`, CONSTRAINT `categories_projects_ibfk_1` FOREIGN KEY (`categories_id`) REFERENCES `categories` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE)'[39m,
+  sql: [32m"DELETE FROM categories WHERE id='15'"[39m
+}

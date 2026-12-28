@@ -72,7 +72,7 @@ function CreationMod({content, modifiable, location, titre}) {
         try {
             const response = await fetch(whereTo, {
               
-                method: edition? 'PUT' : 'POST',
+                method: edition ? 'PUT' : 'POST',
                 /*headers: {
                 },*/
                 body: dataToSend

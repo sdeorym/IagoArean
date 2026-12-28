@@ -9,7 +9,7 @@ import multer from "multer";
 import retrievePf from './routeFiles/portfolio.js';
 import retrieveCat, {postCat, putCat, delCat} from './routeFiles/categories.js';
 import retrievePrj, {postPrj, putPrj, delPrj} from './routeFiles/projects.js';
-import retrieveCnt, {postCnt, putCnt, delCnt} from './routeFiles/contents.js';
+import retrieveCnt, {postCnt, putCnt, delCnt, uploadCnt} from './routeFiles/contents.js';
 
 //import adminRoutes from "./routes/admin.routes.js";
 dotenv.config();
@@ -63,8 +63,8 @@ app.post("/admin/project", upload.none(), postPrj);
 app.put("/admin/project/:id", upload.none(), putPrj);
 app.delete("/admin/project/:id", delPrj);
 app.get('/content', retrieveCnt);
-app.post("/admin/content", upload.single("image"), postCnt);
-app.put("/admin/content/:id", upload.single("image"), putCnt);
+app.post("/admin/content", uploadCnt.single("image"), postCnt);
+app.put("/admin/content/:id", uploadCnt.single("image"), putCnt);
 app.delete("/admin/content/:id", delCnt);
 
 app.get("/admin/{*splat}", async (req, res) => {

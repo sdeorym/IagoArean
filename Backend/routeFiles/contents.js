@@ -1,6 +1,35 @@
 import db from "../config/db.js";
+import myFolder from "./dossier.js";
+import path from "path";
+import fs from "fs";
+import { fileURLToPath } from "url";
+import multer from "multer";
 
 let contents = [];
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+const storageCnt = multer.diskStorage({
+    destination: async (req, file, cb) => {
+        try {
+            const [rows] = await db.query(
+                `SELECT categories.title
+                 FROM categories_projects
+                 JOIN categories ON categories.id = categories_projects.categories_id
+                 WHERE categories_projects.projects_id = ?`,
+                [req.body.proyecto]
+            );
+            const dir = path.join(__dirname, "..", "public", "images", myFolder(rows[0].title));
+            fs.mkdirSync(dir, { recursive: true });
+            cb(null, dir);
+        } catch (error) {
+            cb(error);
+        }
+    },
+    filename: (req, file, cb) => cb(null, file.originalname),
+});
+
+export const uploadCnt = multer({ storage: storageCnt });
+
 export default async function retrieveCnt(req, res) {
     try 
         {
